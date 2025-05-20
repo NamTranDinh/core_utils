@@ -1,6 +1,6 @@
 name: core_utils
 description: "A reusable collection of Dart extensions, helper functions, and utilities for Flutter applications. Designed to accelerate development and promote code consistency across multiple projects."
-repository:
+repository: https://github.com/NamTranDinh/core_utils
 version: 0.0.1
 
 environment:
