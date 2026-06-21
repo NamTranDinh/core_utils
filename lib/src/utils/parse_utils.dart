@@ -1,7 +1,12 @@
-/// Safe parsing helpers for dynamic values (e.g. JSON payloads).
+/// Safe parsing helpers for dynamic values (e.g., JSON payloads).
+/// 
+/// Safely converts values to the desired type with optional fallback values.
 class ParseUtils {
   ParseUtils._();
 
+  /// Converts [value] to [double], returning [fallback] if conversion fails.
+  /// 
+  /// Handles null, num, and String types. Defaults to 0.0.
   static double toDouble(Object? value, {double fallback = 0}) {
     if (value == null) return fallback;
     if (value is num) return value.toDouble();
@@ -9,6 +14,9 @@ class ParseUtils {
     return fallback;
   }
 
+  /// Converts [value] to [int], returning [fallback] if conversion fails.
+  /// 
+  /// Handles null, int, num, and String types. Defaults to 0.
   static int toInt(Object? value, {int fallback = 0}) {
     if (value == null) return fallback;
     if (value is int) return value;
@@ -17,6 +25,10 @@ class ParseUtils {
     return fallback;
   }
 
+  /// Converts [value] to [bool], returning [fallback] if conversion fails.
+  /// 
+  /// Recognizes: `true`, `'1'`, `'yes'` as true; `false`, `'0'`, `'no'` as false.
+  /// Numeric 0 is false, non-zero is true. Defaults to false.
   static bool toBool(Object? value, {bool fallback = false}) {
     if (value == null) return fallback;
     if (value is bool) return value;
@@ -29,5 +41,6 @@ class ParseUtils {
     return fallback;
   }
 
+  /// Converts [value] to string, or returns empty string if null.
   static String toStringOrEmpty(Object? value) => value?.toString() ?? '';
 }

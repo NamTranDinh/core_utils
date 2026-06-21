@@ -29,8 +29,8 @@ class LauncherUtils {
           scheme: 'mailto',
           path: address,
           queryParameters: {
-            if (subject != null) 'subject': subject,
-            if (body != null) 'body': body,
+            if (subject case final s) 'subject': s,
+            if (body case final b) 'body': b,
           },
         ),
       );

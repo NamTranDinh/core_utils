@@ -50,9 +50,9 @@ class HomePage extends StatelessWidget {
             onPressed: () async {
               await ClipboardUtils.copy('Hello clipboard');
               if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Copied!')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('Copied!')));
             },
             child: const Text('Copy text'),
           ),

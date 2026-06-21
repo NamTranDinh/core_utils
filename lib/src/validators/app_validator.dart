@@ -70,8 +70,10 @@ class AppValidator {
     }
   }
 
+  /// Validates whether [value] is a valid email address.
   static bool isValidEmail(String value) => _email.hasMatch(value);
 
+  /// Validates whether [value] is a valid URL.
   static bool isValidUrl(String value) => _url.hasMatch(value);
 
   /// Validates phone numbers in E.164 format (`+xxxxxxxxxx`).

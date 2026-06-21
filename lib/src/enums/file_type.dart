@@ -1,14 +1,27 @@
 import 'package:path/path.dart' as p;
 
+/// Categorizes files by their type based on file extension.
+///
+/// Supports common file types used in mobile applications, including images,
+/// videos, documents, and archives.
 enum FileType {
+  /// Image file (jpg, png, gif, webp, bmp, heic, svg).
   image,
+  /// Video file (mp4, avi, mov, wmv, flv, mkv, webm).
   video,
+  /// Audio file (mp3, wav, m4a, aac, flac, ogg).
   audio,
+  /// PDF document.
   pdf,
+  /// Document file (doc, docx, odt, rtf, txt).
   doc,
+  /// PowerPoint presentation (ppt, pptx, odp).
   ppt,
+  /// Excel or spreadsheet file (xls, xlsx, ods, csv).
   excel,
+  /// Compressed archive (zip, rar, 7z, tar, gz).
   archive,
+  /// The file type could not be determined.
   unknown;
 
   static const _imageExts = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.heic', '.svg'};
@@ -19,6 +32,7 @@ enum FileType {
   static const _excelExts = {'.xls', '.xlsx', '.ods', '.csv'};
   static const _archiveExts = {'.zip', '.rar', '.7z', '.tar', '.gz'};
 
+  /// Determines file type from a file [filePath] by its extension.
   static FileType fromPath(String filePath) {
     final ext = p.extension(filePath).toLowerCase();
     if (_imageExts.contains(ext)) return FileType.image;

@@ -2,7 +2,9 @@
 class ColorUtils {
   ColorUtils._();
 
+  /// Hex color constant for black: `#000000`.
   static const String hexBlack = '#000000';
+  /// Hex color constant for white: `#FFFFFF`.
   static const String hexWhite = '#FFFFFF';
 
   /// Converts a `#RGB`, `#RRGGBB` or `#AARRGGBB` hex string to int.
